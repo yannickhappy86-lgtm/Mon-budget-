@@ -527,7 +527,7 @@ function rendreInvits(){
       <div style="margin-top:6px">${g.moments.map(c => `<span class="badge">${esc(mom(c).court)}</span>`).join("")}</div>
       <div class="sous" style="margin-top:6px">${g.personnes} pers.${t && g.moments.includes(MT) ? " · Table " + esc(t.nom) : ""}${S.envoyes?.[g.id] ? " · envoyée le " + new Date(S.envoyes[g.id]).toLocaleDateString("fr-FR") : ""}</div>
       <div class="rangee">
-        <a class="btn petit clair" href="${url}" target="_blank" rel="noopener">Voir</a>
+        <a class="btn petit clair" href="${url}">Voir</a>
         <button class="btn petit clair" data-copie="${esc(url)}">Copier</button>
         <a class="btn petit" href="https://wa.me/${g.tel || ""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-envoi="${g.id}">${relance ? "Relancer" : "WhatsApp"}</a>
       </div>
