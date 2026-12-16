@@ -1,0 +1,2 @@
+Déposez ici les photos du shooting (février 2027), puis listez-les dans config.js (champ "photos").
+La première photo sert de couverture dans le coffret et en haut de l'invitation.

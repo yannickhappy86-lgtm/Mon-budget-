@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariage MK & Y · Organisation</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bordeaux:#5E1028;--b2:#6B1530;--vin:#3d0a1a;--rose:#F7DDE2;--rose2:#F2CBD3;--creme:#FCF8F5;--lin:#F0E7E3;--gris:#8a6b74;--ok:#2f7a4f;--alerte:#b0412e;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);background:var(--lin);color:var(--vin);font-size:15px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+  header{background:var(--bordeaux);color:var(--rose);padding:22px 20px 0}
+  .marque{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+  .marque h1{font-style:italic;font-size:2rem;color:#fff4f6}
+  .marque span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+  nav{display:flex;gap:4px;max-width:1200px;margin:16px auto 0;overflow-x:auto}
+  nav button{background:none;border:0;padding:12px 16px;color:var(--rose);opacity:.7;cursor:pointer;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;border-radius:8px 8px 0 0;white-space:nowrap}
+  nav button.actif{background:var(--lin);color:var(--bordeaux);opacity:1}
+  main{max-width:1200px;margin:0 auto;padding:24px 20px 80px}
+  .onglet{display:none}.onglet.actif{display:block}
+  .bloc{background:var(--creme);border-radius:10px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(61,10,26,.06)}
+  .bloc h2{font-size:1.5rem;margin-bottom:4px}
+  .aide{color:var(--gris);font-size:.86rem;margin:0 0 14px}
+  .grille{display:grid;gap:14px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .stat{background:var(--creme);border-radius:10px;padding:16px;border-top:3px solid var(--bordeaux)}
+  .stat b{display:block;font-family:var(--serif);font-size:2.3rem;font-weight:500;line-height:1}
+  .stat span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .stat small{display:block;margin-top:6px;color:var(--gris)}
+  label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:5px}
+  input[type=text],input[type=number],input[type=tel],input[type=url],select,textarea{width:100%;padding:10px 12px;border:1px solid #e2d3d6;border-radius:8px;background:#fff}
+  textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:.85rem}
+  .champs{display:grid;grid-template-columns:2fr 90px 1fr 1fr;gap:12px;align-items:end}
+  @media(max-width:760px){.champs{grid-template-columns:1fr 1fr}}
+  .moments{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .puce{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bordeaux);border-radius:30px;padding:6px 12px;font-size:.78rem;cursor:pointer;user-select:none;background:#fff;color:var(--bordeaux);opacity:.45}
+  .puce.on{background:var(--bordeaux);color:var(--rose);opacity:1}
+  .puce.mini{padding:3px 9px;font-size:.7rem}
+  .btn{border:1px solid var(--bordeaux);background:var(--bordeaux);color:var(--rose);border-radius:30px;padding:10px 18px;cursor:pointer;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+  .btn{text-decoration:none;display:inline-block}
+  .btn.clair{background:transparent;color:var(--bordeaux)}
+  .btn.petit{padding:6px 12px;font-size:.66rem}
+  .btn.danger{border-color:var(--alerte);background:transparent;color:var(--alerte)}
+  .rangee{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  table.liste{width:100%;border-collapse:collapse}
+  .liste th{text-align:left;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:500;padding:8px;border-bottom:1px solid #eadde0}
+  .liste td{padding:10px 8px;border-bottom:1px solid #f0e6e8;vertical-align:middle}
+  .liste td select{padding:6px 8px;width:auto;min-width:130px}
+  .nom{font-weight:500}
+  .sous{color:var(--gris);font-size:.8rem}
+  .icone{background:none;border:0;cursor:pointer;padding:4px 6px;color:var(--gris);font-size:1rem}
+  .icone:hover{color:var(--bordeaux)}
+  .alerte{color:var(--alerte);font-size:.78rem}
+  @media(max-width:760px){.liste thead{display:none}.liste tr{display:block;border-bottom:1px solid #eadde0;padding:8px 0}.liste td{display:block;border:0;padding:4px 0}}
+
+  /* Tables */
+  .tables{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .table{background:var(--creme);border-radius:12px;padding:16px;border:2px dashed transparent;transition:border-color .2s}
+  .table.survol{border-color:var(--bordeaux)}
+  .table .titre{display:flex;gap:8px;align-items:center}
+  .table .titre input{font-family:var(--serif);font-style:italic;font-size:1.35rem;border:0;background:transparent;padding:2px 0;border-bottom:1px solid transparent}
+  .table .titre input:focus{outline:0;border-bottom-color:var(--bordeaux)}
+  .rond{width:46px;height:46px;flex:none;border-radius:50%;background:var(--bordeaux);color:var(--rose);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.05rem}
+  .jauge{height:6px;background:#eadde0;border-radius:6px;margin:10px 0 4px;overflow:hidden}
+  .jauge i{display:block;height:100%;background:var(--bordeaux)}
+  .jauge.trop i{background:var(--alerte)}
+  .occupants{list-style:none;margin:10px 0;padding:0;min-height:30px}
+  .occupants li,.attente span{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:6px;font-size:.88rem;cursor:grab}
+  .attente{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;padding:8px;border:2px dashed #e2d3d6;border-radius:10px}
+  .attente span{margin:0;gap:10px;border:1px solid #eadde0}
+
+  /* Invitations */
+  .invits{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .invit{background:var(--creme);border-radius:12px;padding:18px;text-align:center;position:relative}
+  .invit .qr svg{width:150px;height:150px}
+  .invit .qr svg path{fill:var(--vin)}
+  .invit h3{font-style:italic;font-size:1.3rem;margin:6px 0}
+  .invit .rangee{justify-content:center;margin-top:10px}
+  .badge{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--rose);color:var(--bordeaux);border-radius:20px;padding:3px 9px;margin:2px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--vin);color:#fff;padding:10px 18px;border-radius:30px;font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.on{opacity:1}
+  .vide{color:var(--gris);font-style:italic;padding:14px 0}
+
+  /* Impression des cartes d'invitation */
+  #impression{display:none}
+  @media print{
+    body{background:#fff}
+    header,main,.toast{display:none!important}
+    #impression{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+    .carte-imp{break-inside:avoid;border:1.5px solid var(--bordeaux);border-radius:4px;padding:8mm 6mm;text-align:center;color:var(--bordeaux);font-family:var(--serif)}
+    .carte-imp .petitcaps{font-family:var(--sans);font-size:7pt;letter-spacing:.3em;text-transform:uppercase}
+    .carte-imp h3{font-style:italic;font-size:15pt;margin:2mm 0}
+    .carte-imp svg{width:38mm;height:38mm}
+    .carte-imp svg path{fill:var(--vin)}
+    .carte-imp ul{list-style:none;padding:0;margin:2mm 0;font-size:10pt}
+  }
+  .quota{margin:10px 0}
+  .quota .rangee{justify-content:space-between;font-size:.88rem}
+  .etat{font-size:.7rem;border-radius:20px;padding:3px 10px;border:1px solid;cursor:pointer;white-space:nowrap;background:#fff}
+  .etat.attente{color:var(--gris)}
+  .etat.oui{color:#fff;background:var(--ok);border-color:var(--ok)}
+  .etat.non{color:#fff;background:var(--alerte);border-color:var(--alerte)}
+  .cote{display:inline-block;font-size:.66rem;border-radius:12px;padding:2px 8px;background:var(--rose);color:var(--bordeaux);letter-spacing:.06em}
+  .cote.H{background:var(--bordeaux);color:var(--rose)}
+  .case{display:flex;align-items:center;gap:8px;font-size:.85rem;text-transform:none;letter-spacing:0;color:var(--vin);margin-top:14px}
+  .case input{width:18px;height:18px;accent-color:var(--bordeaux)}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque"><h1 id="titre"></h1><span>Organisation du mariage · juillet 2027</span></div>
+  <nav id="nav">
+    <button data-o="bord" class="actif">Tableau de bord</button>
+    <button data-o="invites">Invités</button>
+    <button data-o="tables">Tables</button>
+    <button data-o="invitations">Invitations & QR</button>
+    <button data-o="reglages">Sauvegarde</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TABLEAU DE BORD -->
+  <section class="onglet actif" id="o-bord">
+    <div class="grille stats" id="stats"></div>
+    <div class="grille" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:18px">
+      <div class="bloc" id="quotas"></div>
+      <div class="bloc" id="reponses"></div>
+    </div>
+    <div class="bloc">
+      <h2>Par moment</h2>
+      <p class="aide">Personnes invitées et personnes ayant confirmé, à chaque étape du mariage.</p>
+      <div style="overflow-x:auto"><table class="liste" id="par-moment"></table></div>
+    </div>
+    <div class="bloc" id="a-faire"></div>
+  </section>
+
+  <!-- INVITÉS -->
+  <section class="onglet" id="o-invites">
+    <div class="bloc">
+      <h2 id="form-titre">Ajouter une invitation</h2>
+      <p class="aide">Une invitation = un foyer : une personne seule, un couple, ou une famille (personnes de 12 ans et plus). Elle reçoit un seul QR code.</p>
+      <form id="form-invite" autocomplete="off">
+        <input type="hidden" id="f-id">
+        <div class="champs">
+          <div><label for="f-nom">Nom affiché sur l'invitation</label><input type="text" id="f-nom" placeholder="ex. M. et Mme Atangana" required></div>
+          <div><label for="f-pers">Personnes</label><input type="number" id="f-pers" min="1" value="2"></div>
+          <div><label for="f-cote">Invité par</label><select id="f-cote"></select></div>
+          <div><label for="f-tel">WhatsApp (facultatif)</label><input type="tel" id="f-tel" placeholder="237 6…"></div>
+        </div>
+        <div class="champs" style="grid-template-columns:1fr 1fr;margin-top:12px">
+          <div><label for="f-table">Table (soirée)</label><select id="f-table"></select></div>
+          <div><label for="f-rsvp">Réponse</label><select id="f-rsvp"><option value="attente">En attente</option><option value="oui">Confirmé</option><option value="non">Ne vient pas</option></select></div>
+        </div>
+        <label style="margin-top:14px">Invité(e)s à</label>
+        <div class="moments" id="f-moments"></div>
+        <label class="case"><input type="checkbox" id="f-enfants"> Exception enfants (nos cousins) : ne pas afficher le message « entre adultes »</label>
+        <div class="rangee" style="margin-top:16px">
+          <button class="btn" type="submit" id="f-ok">Ajouter</button>
+          <button class="btn clair" type="button" id="f-annuler" hidden>Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bloc">
+      <div class="rangee" style="justify-content:space-between">
+        <h2>Liste des invités <span class="sous" id="compte-liste"></span></h2>
+        <div class="rangee filtres" data-cible="liste"></div>
+      </div>
+      <p class="aide">Touchez une pastille pour inviter ou retirer un foyer d'un moment. Touchez la réponse pour la changer (en attente → confirmé → ne vient pas).</p>
+      <div style="overflow-x:auto"><table class="liste" id="liste-invites"></table></div>
+      <div style="text-align:center;margin-top:12px"><button class="btn clair petit" id="plus-liste" hidden>Afficher plus</button></div>
+    </div>
+
+    <div class="bloc">
+      <h2>Ajout rapide d'une liste</h2>
+      <p class="aide">Une ligne par invitation : <b>Nom ; personnes ; moments ; famille</b>. Lettres des moments : <span id="legende"></span>. Famille : <span id="legende-f"></span>.<br>
+        Vous pouvez coller directement des colonnes copiées depuis Excel ou Google Sheets.</p>
+      <textarea id="lot" placeholder="Famille Mbarga ; 4 ; dms ; N&#10;M. et Mme Essomba ; 2 ; mv ; H&#10;Tante Brigitte ; 1 ; ds ; N"></textarea>
+      <div class="rangee" style="margin-top:10px"><button class="btn" id="lot-ok">Ajouter la liste</button></div>
+    </div>
+  </section>
+
+  <!-- TABLES -->
+  <section class="onglet" id="o-tables">
+    <div class="bloc">
+      <h2>Créer des tables</h2>
+      <p class="aide">Les tables concernent la <b id="moment-table"></b>. Les noms de pierres précieuses sont proposés automatiquement ; vous pouvez les renommer ensuite.</p>
+      <div class="rangee">
+        <div><label for="t-nb">Nombre de tables</label><input type="number" id="t-nb" min="1" value="40" style="width:110px"></div>
+        <div><label for="t-places">Places par table</label><input type="number" id="t-places" min="1" value="10" style="width:110px"></div>
+        <div style="align-self:end"><button class="btn" id="t-creer">Créer</button></div>
+        <div style="align-self:end"><button class="btn clair" id="t-une">+ Une table</button></div>
+      </div>
+    </div>
+    <div class="bloc">
+      <div class="rangee" style="justify-content:space-between"><h2>À placer</h2>
+        <select id="attente-filtre" style="width:auto"><option value="">Toutes les réponses</option><option value="oui">Confirmés seulement</option></select></div>
+      <p class="aide">Glissez un invité sur une table, ou choisissez-le dans le menu de la table.</p>
+      <div class="attente" id="attente"></div>
+    </div>
+    <div class="grille tables" id="tables"></div>
+  </section>
+
+  <!-- INVITATIONS -->
+  <section class="onglet" id="o-invitations">
+    <div class="bloc">
+      <h2>Invitations & QR codes</h2>
+      <p class="aide">Chaque QR code ouvre l'invitation-film personnelle, qui ne montre que les moments où le foyer est convié.
+        Envoyez le lien par WhatsApp ou imprimez les cartes. Si vous changez la table d'un invité après l'envoi, renvoyez-lui son lien.</p>
+      <div class="rangee filtres" data-cible="invits"></div>
+      <div class="rangee" style="margin-top:12px">
+        <button class="btn" id="imprimer">Imprimer les cartes</button>
+        <span class="sous" id="compte-invits"></span>
+      </div>
+    </div>
+    <div class="grille invits" id="invits"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn clair" id="plus-invits" hidden>Afficher plus</button></div>
+  </section>
+
+  <!-- SAUVEGARDE -->
+  <section class="onglet" id="o-reglages">
+    <div class="bloc">
+      <h2>Sauvegarde</h2>
+      <p class="aide">La liste est enregistrée <b>dans ce navigateur uniquement</b> (elle n'est jamais publiée en ligne).
+        Exportez régulièrement une sauvegarde, et importez-la sur un autre téléphone ou ordinateur pour travailler à deux.</p>
+      <div class="rangee">
+        <button class="btn" id="exporter">Exporter la sauvegarde</button>
+        <label class="btn clair" style="margin:0;letter-spacing:.16em">Importer<input type="file" id="importer" accept=".json" hidden></label>
+        <button class="btn clair" id="csv">Exporter en tableur (CSV)</button>
+        <button class="btn clair" id="exemple">Charger un exemple</button>
+        <button class="btn danger" id="effacer">Tout effacer</button>
+      </div>
+    </div>
+    <div class="bloc">
+      <h2>Adresse des invitations</h2>
+      <p class="aide">Adresse publique utilisée dans les QR codes.</p>
+      <input type="url" id="base-url">
+    </div>
+  </section>
+</main>
+
+<div id="impression"></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+const C = window.MARIAGE;
+const CLE = "mariage-mky-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const MT = C.momentTables, EX = C.exclusifs || [];
+const CODES = C.moments.map(m => m.code);
+const mom = code => C.moments.find(m => m.code === code) || {};
+const fam = code => C.familles.find(f => f.code === code) || C.familles[0];
+const REP = { attente: "En attente", oui: "Confirmé", non: "Ne vient pas" };
+const pers = l => l.reduce((s, g) => s + g.personnes, 0);
+
+let S = charger();
+function charger(){
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(CLE)); } catch(e) {}
+  if (!d || !d.invites) d = { invites: [], tables: [], baseUrl: "" };
+  d.invites.forEach(g => { g.cote ||= C.familles[0].code; g.rsvp ||= "attente"; g.enfants = !!g.enfants; });
+  return d;
+}
+function sauver(){ localStorage.setItem(CLE, JSON.stringify(S)); tout(); }
+function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
+
+// Vin d'honneur et soirée s'excluent : ajouter l'un retire l'autre.
+function basculer(moments, c){
+  if (moments.includes(c)) return moments.filter(x => x !== c);
+  let res = [...moments, c];
+  if (EX.includes(c)) {
+    const retires = res.filter(x => x !== c && EX.includes(x));
+    if (retires.length) toast(`${mom(c).court} et ${retires.map(x => mom(x).court).join(", ")} s'excluent : ${retires.map(x => mom(x).court).join(", ")} retiré.`);
+    res = res.filter(x => x === c || !EX.includes(x));
+  }
+  return CODES.filter(x => res.includes(x));
+}
+
+function baseUrl(){
+  if (S.baseUrl) return S.baseUrl;
+  if (location.protocol.startsWith("http")) return new URL(".", location.href).href;
+  return C.siteUrl;
+}
+function lien(g){
+  const t = S.tables.find(t => t.id === g.table);
+  const data = { n: g.nom, p: g.personnes, e: g.moments.join("") };
+  if (t && g.moments.includes(MT)) data.t = t.nom;
+  if (g.enfants) data.x = 1;
+  return baseUrl().replace(/\/?$/, "/") + "invitation.html#" + InvitCodec.encode(data);
+}
+function qrSvg(texte){ const q = qrcode(0, "M"); q.addData(texte); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+const occupe = t => pers(S.invites.filter(g => g.table === t.id));
+const dateCourte = m => new Date(m.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+
+/* ---------------- Navigation ---------------- */
+$("#titre").textContent = `${C.maries.elle} & ${C.maries.lui}`;
+$("#nav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("actif", x === b));
+  document.querySelectorAll(".onglet").forEach(o => o.classList.toggle("actif", o.id === "o-" + b.dataset.o));
+});
+
+/* ---------------- Filtres partagés ---------------- */
+const F = { liste: { q: "", m: "", f: "", r: "", n: 100 }, invits: { q: "", m: "", f: "", r: "", n: 48 } };
+document.querySelectorAll(".filtres").forEach(z => {
+  const k = z.dataset.cible;
+  z.innerHTML = `<input type="text" data-k="q" placeholder="Rechercher…" style="width:180px">
+    <select data-k="m" style="width:auto"><option value="">Tous les moments</option>${C.moments.map(m => `<option value="${m.code}">${esc(m.nom)}</option>`).join("")}<option value="!table">Soirée sans table</option></select>
+    <select data-k="f" style="width:auto"><option value="">Les deux familles</option>${C.familles.map(f => `<option value="${f.code}">${esc(f.nom)}</option>`).join("")}</select>
+    <select data-k="r" style="width:auto"><option value="">Toutes les réponses</option>${Object.entries(REP).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>`;
+  z.addEventListener("input", e => { const el = e.target.closest("[data-k]"); if (!el) return; F[k][el.dataset.k] = el.value; F[k].n = k === "liste" ? 100 : 48; k === "liste" ? rendreListe() : rendreInvits(); });
+});
+function filtrer(f){
+  const q = f.q.trim().toLowerCase();
+  return S.invites.filter(g => (!q || g.nom.toLowerCase().includes(q)) && (!f.f || g.cote === f.f) && (!f.r || g.rsvp === f.r) &&
+    (!f.m || (f.m === "!table" ? g.moments.includes(MT) && !g.table : g.moments.includes(f.m))));
+}
+
+/* ---------------- Tableau de bord ---------------- */
+function jauge(n, max){ return `<div class="jauge ${n > max ? "trop" : ""}"><i style="width:${max ? Math.min(100, n / max * 100) : 0}%"></i></div>`; }
+function rendreBord(){
+  const tous = S.invites, oui = tous.filter(g => g.rsvp === "oui"), non = tous.filter(g => g.rsvp === "non"), att = tous.filter(g => g.rsvp === "attente");
+  const soiree = tous.filter(g => g.moments.includes(MT) && g.rsvp !== "non");
+  const places = pers(soiree.filter(g => g.table)), capa = S.tables.reduce((s, t) => s + t.places, 0);
+  const jours = Math.ceil((new Date(C.rsvpDate + "T23:59") - new Date()) / 864e5);
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${pers(tous)}</b><span>Personnes invitées</span><small>${tous.length} invitations</small></div>
+    <div class="stat"><b>${pers(oui)}</b><span>Ont confirmé</span><small>${pers(att)} en attente · ${pers(non)} absents</small></div>
+    <div class="stat"><b>${places}/${pers(soiree)}</b><span>Placés à la soirée</span><small>${S.tables.length} tables · ${capa} places</small></div>
+    <div class="stat"><b>${jours > 0 ? jours : 0}</b><span>Jours pour répondre</span><small>Date limite : ${esc(C.rsvpAvant)}</small></div>`;
+  $("#quotas").innerHTML = `<h2>Équilibre des familles</h2><p class="aide">Personnes invitées par chaque famille, comparées au nombre prévu.</p>` +
+    Object.entries(C.quotas).map(([code, q]) => `<h3 style="font-size:1.2rem;margin-top:12px">${esc(mom(code).nom)}</h3>` +
+      C.familles.map(f => { const l = tous.filter(g => g.cote === f.code && g.moments.includes(code)); const n = pers(l);
+        return `<div class="quota"><div class="rangee"><span>${esc(f.nom)}</span><span><b>${n}</b> / ${q[f.code]} <span class="sous">(${pers(l.filter(g => g.rsvp === "oui"))} confirmés)</span></span></div>${jauge(n, q[f.code])}</div>`; }).join("")).join("");
+  const total = pers(tous) || 1;
+  $("#reponses").innerHTML = `<h2>Réponses</h2><p class="aide">Mettez à jour la réponse de chaque foyer quand vous recevez son message WhatsApp.</p>` +
+    [["oui", "Confirmés", "var(--ok)"], ["attente", "En attente", "#cdb8bd"], ["non", "Ne viennent pas", "var(--alerte)"]].map(([k, t, c]) => {
+      const n = pers(tous.filter(g => g.rsvp === k));
+      return `<div class="quota"><div class="rangee"><span>${t}</span><b>${n}</b></div><div class="jauge"><i style="width:${n / total * 100}%;background:${c}"></i></div></div>`;
+    }).join("") + (att.length ? `<button class="btn petit clair" style="margin-top:10px" onclick="voirRelances()">Relancer les ${att.length} foyers en attente</button>` : "");
+  $("#par-moment").innerHTML = `<thead><tr><th>Moment</th><th>Date</th>${C.familles.map(f => `<th>${esc(f.nom)}</th>`).join("")}<th>Total</th><th>Confirmés</th></tr></thead><tbody>` +
+    C.moments.map(m => { const l = tous.filter(g => g.moments.includes(m.code));
+      return `<tr><td class="nom">${esc(m.nom)}</td><td>${dateCourte(m)}${m.debut ? " · " + m.debut.replace(":", "h") : ""}</td>
+        ${C.familles.map(f => `<td>${pers(l.filter(g => g.cote === f.code))}</td>`).join("")}<td><b>${pers(l)}</b></td><td>${pers(l.filter(g => g.rsvp === "oui"))}</td></tr>`; }).join("") + "</tbody>";
+  const pb = [];
+  if (!tous.length) pb.push(`Commencez par ajouter vos invités dans l'onglet « Invités ». <button class="btn petit clair" onclick="document.getElementById('exemple').click()">Voir un exemple</button>`);
+  if (tous.length && !S.tables.length) pb.push("Créez vos tables dans l'onglet « Tables ».");
+  const nonPlaces = soiree.filter(g => !g.table);
+  if (nonPlaces.length && S.tables.length) pb.push(`${nonPlaces.length} invitation(s) de la soirée n'ont pas encore de table (${pers(nonPlaces)} personnes).`);
+  if (capa && pers(soiree) > capa) pb.push(`Il manque ${pers(soiree) - capa} places sur les tables pour accueillir tous les invités de la soirée.`);
+  S.tables.filter(t => occupe(t) > t.places).forEach(t => pb.push(`La table ${esc(t.nom)} dépasse sa capacité (${occupe(t)}/${t.places}).`));
+  const doublons = tous.filter(g => EX.every(c => g.moments.includes(c)));
+  if (doublons.length) pb.push(`${doublons.length} foyer(s) sont invités à la fois au vin d'honneur et à la soirée : ${doublons.slice(0, 5).map(g => esc(g.nom)).join(", ")}.`);
+  S.invites.filter(g => g.table && (!g.moments.includes(MT) || g.rsvp === "non")).forEach(g => pb.push(`${esc(g.nom)} occupe une table mais ${g.rsvp === "non" ? "ne vient pas" : "n'est pas invité(e) le soir"}.`));
+  Object.entries(C.quotas).forEach(([code, q]) => C.familles.forEach(f => { const n = pers(tous.filter(g => g.cote === f.code && g.moments.includes(code)));
+    if (n > q[f.code]) pb.push(`${esc(f.nom)} dépasse son quota pour « ${esc(mom(code).court)} » : ${n} / ${q[f.code]}.`); }));
+  if (jours < 0 && att.length) pb.push(`La date limite de réponse est passée : ${att.length} foyer(s) n'ont pas répondu.`);
+  if (!C.rsvpWhatsapp) pb.push("Aucun numéro WhatsApp n'est défini pour recevoir les réponses : les invités choisiront le contact à qui écrire. Indiquez votre numéro dans config.js.");
+  $("#a-faire").innerHTML = `<h2>À faire</h2>` + (pb.length ? `<ul>${pb.map(p => `<li style="margin:6px 0">${p}</li>`).join("")}</ul>` : `<p class="vide">Tout est en ordre.</p>`);
+}
+function voirRelances(){
+  document.querySelector('nav button[data-o=invitations]').click();
+  const z = document.querySelector('.filtres[data-cible=invits] [data-k=r]'); z.value = "attente"; F.invits.r = "attente"; rendreInvits();
+}
+
+/* ---------------- Invités ---------------- */
+let fMoments = [];
+function puces(conteneur, actifs, onToggle, mini){
+  conteneur.innerHTML = C.moments.map(m => `<span class="puce ${mini ? "mini" : ""} ${actifs.includes(m.code) ? "on" : ""}" data-c="${m.code}" title="${esc(m.nom)}">${esc(m.court)}</span>`).join("");
+  conteneur.onclick = e => { const p = e.target.closest(".puce"); if (p) onToggle(p.dataset.c); };
+}
+$("#f-cote").innerHTML = C.familles.map(f => `<option value="${f.code}">${esc(f.nom)}</option>`).join("");
+function rendreForm(){
+  puces($("#f-moments"), fMoments, c => { fMoments = basculer(fMoments, c); rendreForm(); });
+  const v = $("#f-table").value;
+  $("#f-table").innerHTML = `<option value="">— Aucune —</option>` + S.tables.map(t => `<option value="${t.id}">${esc(t.nom)} (${occupe(t)}/${t.places})</option>`).join("");
+  $("#f-table").value = v;
+}
+$("#form-invite").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = $("#f-id").value;
+  const g = { id: id || uid(), nom: $("#f-nom").value.trim(), personnes: Math.max(1, +$("#f-pers").value || 1), cote: $("#f-cote").value,
+    tel: $("#f-tel").value.replace(/\D/g, ""), moments: [...fMoments], table: $("#f-table").value || null, rsvp: $("#f-rsvp").value, enfants: $("#f-enfants").checked };
+  if (!g.nom) return;
+  if (!g.moments.length) { toast("Choisissez au moins un moment."); return; }
+  if (!g.moments.includes(MT)) g.table = null;
+  if (id) S.invites = S.invites.map(x => x.id === id ? g : x); else S.invites.unshift(g);
+  const cote = g.cote; annulerEdition(); $("#f-cote").value = cote; sauver(); toast(id ? "Invitation modifiée" : "Invitation ajoutée");
+});
+function annulerEdition(){
+  $("#form-invite").reset(); $("#f-id").value = ""; fMoments = [];
+  $("#form-titre").textContent = "Ajouter une invitation"; $("#f-ok").textContent = "Ajouter"; $("#f-annuler").hidden = true; rendreForm();
+}
+$("#f-annuler").onclick = annulerEdition;
+function editer(id){
+  const g = S.invites.find(x => x.id === id);
+  $("#f-id").value = g.id; $("#f-nom").value = g.nom; $("#f-pers").value = g.personnes; $("#f-tel").value = g.tel || "";
+  $("#f-cote").value = g.cote; $("#f-rsvp").value = g.rsvp; $("#f-enfants").checked = g.enfants;
+  fMoments = [...g.moments]; rendreForm(); $("#f-table").value = g.table || "";
+  $("#form-titre").textContent = "Modifier l'invitation"; $("#f-ok").textContent = "Enregistrer"; $("#f-annuler").hidden = false;
+  $("#form-invite").scrollIntoView({ behavior: "smooth" });
+}
+function supprimer(id){ const g = S.invites.find(x => x.id === id); if (confirm(`Supprimer « ${g.nom} » ?`)) { S.invites = S.invites.filter(x => x.id !== id); sauver(); } }
+function cycleRep(id){ const g = S.invites.find(x => x.id === id); g.rsvp = { attente: "oui", oui: "non", non: "attente" }[g.rsvp]; sauver(); }
+
+function rendreListe(){
+  const tout = filtrer(F.liste), l = tout.slice(0, F.liste.n);
+  $("#compte-liste").textContent = `· ${tout.length} invitations, ${pers(tout)} personnes`;
+  $("#plus-liste").hidden = tout.length <= l.length;
+  const opts = S.tables.map(t => `<option value="${t.id}">${esc(t.nom)}</option>`).join("");
+  $("#liste-invites").innerHTML = !S.invites.length ? `<tr><td class="vide">Aucun invité pour l'instant.</td></tr>` :
+    `<thead><tr><th>Invitation</th><th>Pers.</th><th>Moments</th><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody>` +
+    l.map(g => `<tr>
+      <td><div class="nom">${esc(g.nom)}</div><span class="cote ${g.cote}">${esc(fam(g.cote).nom)}</span>${g.enfants ? ` <span class="sous">· enfants acceptés</span>` : ""}${g.tel ? ` <span class="sous">· +${esc(g.tel)}</span>` : ""}</td>
+      <td>${g.personnes}</td>
+      <td><div class="moments" style="margin:0" data-moments="${g.id}"></div></td>
+      <td>${g.moments.includes(MT) ? `<select data-table="${g.id}"><option value="">— À placer —</option>${opts}</select>` : `<span class="sous">pas à la soirée</span>`}</td>
+      <td><button class="etat ${g.rsvp}" onclick="cycleRep('${g.id}')">${REP[g.rsvp]}</button></td>
+      <td style="white-space:nowrap"><button class="icone" title="Modifier" onclick="editer('${g.id}')">✎</button><button class="icone" title="Supprimer" onclick="supprimer('${g.id}')">✕</button></td>
+    </tr>`).join("") + `</tbody>`;
+  l.forEach(g => {
+    puces(document.querySelector(`[data-moments="${g.id}"]`), g.moments, c => {
+      const n = basculer(g.moments, c); if (!n.length) { toast("Une invitation doit garder au moins un moment."); return; }
+      g.moments = n; if (!g.moments.includes(MT)) g.table = null; sauver();
+    }, true);
+    const s = document.querySelector(`[data-table="${g.id}"]`);
+    if (s) { s.value = g.table || ""; s.onchange = () => { g.table = s.value || null; sauver(); }; }
+  });
+}
+$("#plus-liste").onclick = () => { F.liste.n += 100; rendreListe(); };
+$("#legende").innerHTML = C.moments.map(m => `<b>${m.code}</b> = ${esc(m.court)}`).join(", ");
+$("#legende-f").innerHTML = C.familles.map(f => `<b>${f.code}</b> = ${esc(f.nom)}`).join(", ");
+$("#lot-ok").onclick = () => {
+  const lignes = $("#lot").value.split("\n").map(l => l.trim()).filter(Boolean);
+  let n = 0, conflits = 0;
+  lignes.forEach(l => {
+    const [nom, p, codes, cote] = l.split(/[;\t]/).map(x => (x || "").trim());
+    if (!nom) return;
+    let ms = codes ? CODES.filter(c => codes.toLowerCase().includes(c)) : CODES.filter(c => c !== EX[0]);
+    if (EX.every(c => ms.includes(c))) { conflits++; ms = ms.filter(c => c !== EX[0]); }
+    const f = C.familles.find(f => f.code === (cote || "").toUpperCase().slice(0, 1)) || C.familles.find(f => (cote || "").toLowerCase().includes(f.nom.split(" ").pop().toLowerCase())) || C.familles[0];
+    S.invites.push({ id: uid(), nom, personnes: Math.max(1, parseInt(p) || 1), cote: f.code, tel: "", moments: ms, table: null, rsvp: "attente", enfants: false }); n++;
+  });
+  $("#lot").value = ""; sauver();
+  toast(`${n} invitation(s) ajoutée(s)` + (conflits ? ` · ${conflits} invitée(s) au vin d'honneur ET à la soirée : seule la soirée a été gardée` : ""));
+};
+
+/* ---------------- Tables ---------------- */
+$("#moment-table").textContent = mom(MT).nom || "";
+function nomLibre(){ const pris = S.tables.map(t => t.nom); return C.pierres.find(p => !pris.includes(p)) || "Table " + (S.tables.length + 1); }
+$("#t-creer").onclick = () => {
+  const nb = Math.max(1, +$("#t-nb").value || 1), pl = Math.max(1, +$("#t-places").value || 10);
+  if (S.tables.length && !confirm(`Ajouter ${nb} table(s) aux ${S.tables.length} existante(s) ?`)) return;
+  for (let i = 0; i < nb; i++) S.tables.push({ id: uid(), nom: nomLibre(), places: pl });
+  sauver(); toast(`${nb} table(s) créée(s)`);
+};
+$("#t-une").onclick = () => { S.tables.push({ id: uid(), nom: nomLibre(), places: +$("#t-places").value || 10 }); sauver(); };
+$("#attente-filtre").onchange = rendreTables;
+function deposer(zone, tableId){
+  zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("survol"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("survol"));
+  zone.addEventListener("drop", e => {
+    e.preventDefault(); zone.classList.remove("survol");
+    const g = S.invites.find(x => x.id === e.dataTransfer.getData("text/plain"));
+    if (g) { g.table = tableId; sauver(); }
+  });
+}
+function glissable(el, id){ el.draggable = true; el.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", id)); }
+function rendreTables(){
+  const fr = $("#attente-filtre").value;
+  const attente = S.invites.filter(g => g.moments.includes(MT) && !g.table && g.rsvp !== "non" && (!fr || g.rsvp === fr));
+  const za = $("#attente");
+  za.innerHTML = attente.length ? attente.map(g => `<span data-g="${g.id}" title="${esc(fam(g.cote).nom)} · ${REP[g.rsvp]}">${esc(g.nom)} <b>${g.personnes}</b></span>`).join("") : `<em class="vide">Tout le monde a sa place.</em>`;
+  za.querySelectorAll("[data-g]").forEach(el => glissable(el, el.dataset.g));
+  if (!za.dataset.ok) { deposer(za, null); za.dataset.ok = 1; }
+  const optsAttente = attente.map(g => `<option value="${g.id}">${esc(g.nom)} (${g.personnes})</option>`).join("");
+  $("#tables").innerHTML = S.tables.map((t, i) => {
+    const occ = occupe(t), gs = S.invites.filter(g => g.table === t.id);
+    return `<div class="table" data-t="${t.id}">
+      <div class="titre"><div class="rond">${i + 1}</div><input value="${esc(t.nom)}" data-nom="${t.id}" aria-label="Nom de la table"></div>
+      ${jauge(occ, t.places)}
+      <div class="sous">${occ} / <input type="number" min="1" value="${t.places}" data-places="${t.id}" style="width:56px;padding:2px 4px;display:inline"> places</div>
+      <ul class="occupants">${gs.map(g => `<li data-g="${g.id}">${esc(g.nom)} <span><b>${g.personnes}</b> <button class="icone" data-retire="${g.id}" title="Retirer">✕</button></span></li>`).join("")}</ul>
+      <select data-ajout="${t.id}"><option value="">+ Placer un invité…</option>${optsAttente}</select>
+      <div style="text-align:right;margin-top:8px"><button class="icone" data-suppr="${t.id}" title="Supprimer la table">Supprimer</button></div>
+    </div>`;
+  }).join("") || `<p class="vide">Aucune table pour l'instant.</p>`;
+  document.querySelectorAll(".table").forEach(z => deposer(z, z.dataset.t));
+  document.querySelectorAll(".occupants li").forEach(el => glissable(el, el.dataset.g));
+  document.querySelectorAll("[data-nom]").forEach(i => i.onchange = () => { S.tables.find(t => t.id === i.dataset.nom).nom = i.value.trim() || "Table"; sauver(); });
+  document.querySelectorAll("[data-places]").forEach(i => i.onchange = () => { S.tables.find(t => t.id === i.dataset.places).places = Math.max(1, +i.value || 1); sauver(); });
+  document.querySelectorAll("[data-ajout]").forEach(s => s.onchange = () => { const g = S.invites.find(x => x.id === s.value); if (g) { g.table = s.dataset.ajout; sauver(); } });
+  document.querySelectorAll("[data-retire]").forEach(b => b.onclick = () => { S.invites.find(x => x.id === b.dataset.retire).table = null; sauver(); });
+  document.querySelectorAll("[data-suppr]").forEach(b => b.onclick = () => {
+    const t = S.tables.find(x => x.id === b.dataset.suppr);
+    if (!confirm(`Supprimer la table ${t.nom} ? Ses invités repasseront « à placer ».`)) return;
+    S.invites.forEach(g => { if (g.table === t.id) g.table = null; });
+    S.tables = S.tables.filter(x => x !== t); sauver();
+  });
+}
+
+/* ---------------- Invitations ---------------- */
+function rendreInvits(){
+  const tout = filtrer(F.invits), l = tout.slice(0, F.invits.n);
+  $("#compte-invits").textContent = `${tout.length} invitation(s)`;
+  $("#plus-invits").hidden = tout.length <= l.length;
+  $("#invits").innerHTML = l.map(g => {
+    const url = lien(g), t = S.tables.find(x => x.id === g.table);
+    const msg = g.rsvp === "attente" && S.envoyes?.[g.id]
+      ? `Bonjour ${g.nom}, petit rappel avec beaucoup d'affection : merci de nous confirmer votre présence avant le ${C.rsvpAvant}, directement depuis votre invitation :\n${url}\nMaria-Kristina & Yannick`
+      : `Bonjour ${g.nom},\n${C.maries.elle} & ${C.maries.lui} ont le plaisir de vous remettre votre invitation personnelle. Lancez le film ici :\n${url}\nMerci de confirmer votre présence avant le ${C.rsvpAvant}.`;
+    const relance = g.rsvp === "attente" && S.envoyes?.[g.id];
+    return `<div class="invit">
+      <div class="qr">${qrSvg(url)}</div>
+      <h3>${esc(g.nom)}</h3>
+      <div><span class="cote ${g.cote}">${esc(fam(g.cote).nom)}</span> <button class="etat ${g.rsvp}" onclick="cycleRep('${g.id}')">${REP[g.rsvp]}</button></div>
+      <div style="margin-top:6px">${g.moments.map(c => `<span class="badge">${esc(mom(c).court)}</span>`).join("")}</div>
+      <div class="sous" style="margin-top:6px">${g.personnes} pers.${t && g.moments.includes(MT) ? " · Table " + esc(t.nom) : ""}${S.envoyes?.[g.id] ? " · envoyée le " + new Date(S.envoyes[g.id]).toLocaleDateString("fr-FR") : ""}</div>
+      <div class="rangee">
+        <a class="btn petit clair" href="${url}" target="_blank" rel="noopener">Voir</a>
+        <button class="btn petit clair" data-copie="${esc(url)}">Copier</button>
+        <a class="btn petit" href="https://wa.me/${g.tel || ""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-envoi="${g.id}">${relance ? "Relancer" : "WhatsApp"}</a>
+      </div>
+    </div>`;
+  }).join("") || `<p class="vide">Aucune invitation ne correspond.</p>`;
+  document.querySelectorAll("[data-copie]").forEach(b => b.onclick = () => navigator.clipboard.writeText(b.dataset.copie).then(() => toast("Lien copié")));
+  document.querySelectorAll("[data-envoi]").forEach(a => a.addEventListener("click", () => { S.envoyes ||= {}; S.envoyes[a.dataset.envoi] = Date.now(); setTimeout(sauver, 300); }));
+}
+$("#plus-invits").onclick = () => { F.invits.n += 48; rendreInvits(); };
+$("#imprimer").onclick = () => {
+  const l = filtrer(F.invits);
+  $("#impression").innerHTML = l.map(g => `<div class="carte-imp">
+      <div class="petitcaps">${esc(C.maries.elle)} &amp; ${esc(C.maries.lui)} · Billet d'avant-première</div>
+      <h3>${esc(g.nom)}</h3>
+      <div class="petitcaps">Admet ${g.personnes} personne${g.personnes > 1 ? "s" : ""}</div>
+      <ul>${C.moments.filter(m => g.moments.includes(m.code)).map(m => `<li>${esc(m.nom)} · ${new Date(m.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}${m.debut ? " · début précis " + m.debut.replace(":", "h") : ""}</li>`).join("")}</ul>
+      ${qrSvg(lien(g))}
+      <div class="petitcaps">Scannez pour lancer votre film · Réponse avant le ${esc(C.rsvpAvant)}</div>
+    </div>`).join("");
+  window.print();
+};
+
+/* ---------------- Sauvegarde ---------------- */
+$("#base-url").value = baseUrl();
+$("#base-url").onchange = e => { S.baseUrl = e.target.value.trim(); sauver(); };
+function telecharger(nom, contenu, type){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenu], { type })); a.download = nom; a.click();
+}
+$("#exporter").onclick = () => telecharger(`mariage-invites-${new Date().toLocaleDateString("fr-CA")}.json`, JSON.stringify(S, null, 2), "application/json");
+$("#csv").onclick = () => {
+  const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lignes = [["Invitation", "Personnes", "Famille", ...C.moments.map(m => m.court), "Table", "Réponse", "WhatsApp", "Lien"].map(c).join(";")]
+    .concat(S.invites.map(g => [g.nom, g.personnes, fam(g.cote).nom, ...CODES.map(x => g.moments.includes(x) ? "oui" : ""),
+      (S.tables.find(t => t.id === g.table) || {}).nom || "", REP[g.rsvp], g.tel, lien(g)].map(c).join(";")));
+  telecharger(`mariage-invites-${new Date().toLocaleDateString("fr-CA")}.csv`, "﻿" + lignes.join("\r\n"), "text/csv");
+};
+$("#importer").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { const d = JSON.parse(t); if (!d.invites) throw 0; if (confirm("Remplacer les données actuelles par cette sauvegarde ?")) { localStorage.setItem(CLE, JSON.stringify(d)); S = charger(); tout(); toast("Sauvegarde importée"); } })
+    .catch(() => alert("Fichier de sauvegarde invalide."));
+};
+$("#effacer").onclick = () => { if (confirm("Effacer tous les invités et toutes les tables ?")) { S = { invites: [], tables: [], baseUrl: S.baseUrl }; sauver(); } };
+$("#exemple").onclick = () => {
+  if (S.invites.length && !confirm("Remplacer vos données par un exemple ?")) return;
+  const tables = ["Diamant", "Rubis", "Morganite", "Saphir"].map(n => ({ id: uid(), nom: n, places: 10 }));
+  const ex = [["Parents de la mariée", 2, "dms", "N", 0, "oui"], ["Parents du marié", 2, "dms", "H", 0, "oui"], ["Famille Nkoumou Jean-Paul", 4, "ds", "N", 1, "oui"],
+    ["Tante Brigitte", 1, "ds", "N", 1, "attente"], ["M. et Mme Happy Serge", 2, "dms", "H", 2, "oui"], ["Collègues de Yannick", 4, "mv", "H", null, "attente"],
+    ["Amies de Maria-Kristina", 3, "s", "N", 3, "attente"], ["Voisins de Simbock", 3, "dv", "N", null, "non"], ["M. et Mme Essomba", 2, "mv", "H", null, "oui"],
+    ["Cousins Happy", 5, "dms", "H", null, "attente", true], ["Famille Mbarga", 4, "v", "N", null, "attente"], ["M. Onana", 1, "s", "H", null, "attente"]];
+  S = { invites: ex.map(([nom, p, m, cote, t, rsvp, enfants]) => ({ id: uid(), nom, personnes: p, cote, tel: "", moments: m.split(""), table: t === null ? null : tables[t].id, rsvp, enfants: !!enfants })),
+    tables, baseUrl: S.baseUrl };
+  sauver(); toast("Exemple chargé");
+};
+
+function tout(){ rendreBord(); rendreForm(); rendreListe(); rendreTables(); rendreInvits(); }
+tout();
+</script>
+</body>
+</html>
