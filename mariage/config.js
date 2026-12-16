@@ -22,7 +22,7 @@ window.MARIAGE = {
   // Confirmation de présence
   // Numéro WhatsApp qui reçoit les réponses (format international sans + ni espaces, ex. "237690000000").
   // Vide : l'invité choisit lui-même le contact à qui envoyer sa réponse.
-  rsvpWhatsapp: "",
+  rsvpWhatsapp: "33768181831",
   rsvpDate: "2027-06-15",
   rsvpAvant: "15 juin 2027",
 

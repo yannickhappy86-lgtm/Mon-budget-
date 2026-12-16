@@ -262,7 +262,7 @@
     scenes.push(`<section class="scene" id="reponse" style="--fond:var(--bordeaux)">${photo()}<div class="contenu">
       <div class="mini apparait" style="color:var(--rose2)">Réservez votre place</div>
       <h2 class="apparait" style="margin-top:14px">Serez-vous des nôtres ?</h2>
-      <p class="texte apparait">Merci de confirmer votre présence <b style="color:#fff">avant le ${esc(C.rsvpAvant)}</b>${joursRestants > 0 && joursRestants < 60 ? ` (encore ${joursRestants} jour${joursRestants > 1 ? "s" : ""})` : ""}. Sans réponse de votre part à cette date, nous ne pourrons malheureusement pas vous garantir de place.</p>
+      <p class="texte apparait">Merci de confirmer votre présence <b style="color:#fff">avant le ${esc(C.rsvpAvant)}</b>${joursRestants > 0 && joursRestants < 60 ? ` (encore ${joursRestants} jour${joursRestants > 1 ? "s" : ""})` : ""}. Votre réponse nous aidera à tout préparer avec soin, pour vous accueillir comme vous le méritez.</p>
       <div class="boutons apparait" style="margin-top:24px">
         <a class="bouton vif" href="${wa(oui)}" target="_blank" rel="noopener" data-rep="oui">Je confirme ma présence</a>
         <a class="bouton" href="${wa(non)}" target="_blank" rel="noopener" data-rep="non">Je ne pourrai pas venir</a>
