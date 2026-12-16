@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria-Kristina & Yannick · Votre invitation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5E1028">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux:#5E1028; --bordeaux-2:#6B1530; --vin:#3d0a1a;
+    --rose:#F7DDE2; --rose-2:#F2CBD3; --creme:#FCF8F5; --lin:#F0E7E3;
+    --or:#C9A46A; --or-clair:#E8D3A8;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:var(--sans);color:var(--bordeaux);background:var(--bordeaux);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .caps{font-family:var(--sans);text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:500}
+  .it{font-family:var(--serif);font-style:italic}
+
+  /* ---------- Bords « timbre » comme le save the date ---------- */
+  .timbre{
+    --t:18px; --h:6px;
+    padding:12px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle var(--h), #0000 96%, #000) calc(var(--t)/-2) calc(var(--t)/-2) / var(--t) var(--t) round;
+            mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle var(--h), #0000 96%, #000) calc(var(--t)/-2) calc(var(--t)/-2) / var(--t) var(--t) round;
+  }
+  .timbre > .cadre{margin:14px}
+  .cadre{border:1px solid currentColor;border-radius:3px;opacity:1;position:relative}
+  .cadre::before{content:"";position:absolute;inset:0;border-radius:3px;border:1px solid currentColor;opacity:.35;pointer-events:none}
+  .losange{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto}
+  .losange::before,.losange::after{content:"";height:1px;width:70px;background:currentColor;opacity:.45}
+  .losange i{width:9px;height:9px;border:1px solid currentColor;transform:rotate(45deg)}
+
+  /* ---------- Scène du coffret ---------- */
+  #scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+    background:radial-gradient(120% 80% at 50% 35%, #7a1a3a 0%, var(--bordeaux) 45%, #2c0613 100%);z-index:10;transition:opacity 1s ease .6s, visibility 0s linear 1.6s}
+  #scene.parti{opacity:0;visibility:hidden}
+  .entete{color:var(--rose);text-align:center}
+  .entete .it{font-size:1.25rem;margin-top:8px;opacity:.85}
+  .coffret{position:relative;width:min(72vw,300px);aspect-ratio:1/0.82;perspective:900px;cursor:pointer;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:flotte 4s ease-in-out infinite}
+  @keyframes flotte{50%{transform:translateY(-8px)}}
+  .ouvert .coffret{animation:none}
+  .caisse{position:absolute;left:0;right:0;bottom:0;height:68%;border-radius:6px 6px 10px 10px;
+    background:linear-gradient(160deg,#82203f,#4a0c20 70%);
+    box-shadow:inset 0 0 0 2px rgba(232,211,168,.35), inset 0 -18px 30px rgba(0,0,0,.35);
+    display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;padding-bottom:12%}
+  .caisse::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,211,168,.45);border-radius:4px}
+  .grave{color:var(--or-clair);font-family:var(--serif);position:relative;padding:0 18px}
+  .grave small{display:block;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;font-size:.6rem;opacity:.8;margin-bottom:6px}
+  .grave b{font-weight:500;font-style:italic;font-size:clamp(1.15rem,5.2vw,1.55rem);line-height:1.1;display:block;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+  .couvercle{position:absolute;left:-3%;right:-3%;top:4%;height:34%;transform-origin:50% 100%;transform-style:preserve-3d;
+    transition:transform 1.3s cubic-bezier(.3,1.4,.5,1);z-index:3}
+  .couvercle .face{position:absolute;inset:0;border-radius:10px 10px 4px 4px;backface-visibility:hidden;
+    background:linear-gradient(170deg,#93294b,#5a1026 80%);box-shadow:inset 0 0 0 2px rgba(232,211,168,.4), 0 6px 10px rgba(0,0,0,.25)}
+  .couvercle .face::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#b8925a,#ecd7a9,#b8925a);opacity:.9}
+  .couvercle .dessous{position:absolute;inset:0;border-radius:10px 10px 4px 4px;transform:rotateX(180deg);backface-visibility:hidden;
+    background:var(--rose) center/cover no-repeat;box-shadow:inset 0 0 0 6px #4a0c20}
+  .ouvert .couvercle{transform:rotateX(118deg) translateY(-6px)}
+  .ruban{position:absolute;left:50%;top:32%;bottom:0;width:22px;transform:translateX(-50%);z-index:2;
+    background:linear-gradient(90deg,#b8925a,#ecd7a9,#b8925a);opacity:.9;transition:opacity .5s}
+  .ouvert .ruban{opacity:0}
+  .sceau{position:absolute;left:50%;top:38%;width:74px;height:74px;transform:translate(-50%,-50%);z-index:4;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#d8b57a,#a77c3f 60%,#7d5a27);
+    box-shadow:0 4px 10px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,255,255,.12), inset 0 0 0 8px rgba(0,0,0,.08);
+    display:flex;align-items:center;justify-content:center;color:#5a3d12;font-family:var(--serif);font-size:1.05rem;font-weight:600;
+    transition:transform .7s cubic-bezier(.5,-0.4,.6,1.4), opacity .6s .15s}
+  .sceau span{font-style:italic;font-weight:400;margin:0 2px}
+  .ouvert .sceau{transform:translate(-50%,-50%) scale(1.5) rotate(-25deg);opacity:0}
+  .lueur{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(255,236,200,.95),rgba(255,214,150,0) 70%);opacity:0;z-index:1;transition:all 1.4s ease .3s}
+  .ouvert .lueur{width:520px;height:520px;opacity:1}
+  .indice{color:var(--rose);opacity:.8;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .ouvert .indice{visibility:hidden}
+  .paillette{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--or-clair);pointer-events:none;z-index:11;
+    animation:jaillit 1.6s ease-out forwards}
+  @keyframes jaillit{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+  /* ---------- Contenu révélé ---------- */
+  main{min-height:100vh;background:var(--lin);color:var(--bordeaux);padding:0 0 60px}
+  .hero{background:var(--bordeaux);color:var(--rose);text-align:center;padding:64px 22px 92px;position:relative;overflow:hidden}
+  .hero .photo{width:min(78vw,340px);aspect-ratio:4/5;margin:0 auto 26px;background:center/cover no-repeat;border-radius:180px 180px 6px 6px;
+    box-shadow:0 0 0 6px var(--bordeaux),0 0 0 7px rgba(247,221,226,.5)}
+  .hero h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.6rem,11vw,4.4rem);line-height:1;color:#fff4f6}
+  .hero h1 .amp{display:block;font-size:.5em;color:var(--rose-2);margin:6px 0}
+  .hero .pour{margin-top:28px;font-family:var(--serif);font-size:1.3rem;line-height:1.5}
+  .hero .pour b{font-style:italic;font-weight:500;font-size:1.55rem;color:#fff}
+  .hero .vague{position:absolute;left:0;right:0;bottom:-1px;height:28px;
+    background:radial-gradient(circle 14px at 14px 28px,var(--lin) 97%,#0000) 0 0/28px 28px repeat-x}
+  .compte{display:flex;justify-content:center;gap:10px;margin:30px auto 0;max-width:380px}
+  .compte div{flex:1;border:1px solid rgba(247,221,226,.35);border-radius:4px;padding:10px 4px}
+  .compte b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:500;color:#fff}
+  .compte span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+
+  .section{max-width:460px;margin:0 auto;padding:44px 20px 0;text-align:center}
+  .section > .caps{display:block;margin-bottom:6px;color:var(--bordeaux-2)}
+  .section > .it{font-size:1.15rem;opacity:.8}
+
+  .cartes{display:grid;gap:26px;margin-top:26px}
+  .carte{perspective:1200px;opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1.2)}
+  .carte:nth-child(even){transform:translateY(40px) rotate(1.5deg)}
+  .carte.vue{opacity:1;transform:none}
+  .carte .tourne{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.2,.2,1);min-height:410px}
+  .carte.retournee .tourne{transform:rotateY(180deg)}
+  .recto,.verso{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex}
+  .verso{transform:rotateY(180deg)}
+  .recto .cadre,.verso .cadre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px;text-align:center}
+  .sty-rose .timbre{background:var(--rose);color:var(--bordeaux)}
+  .sty-creme .timbre{background:var(--creme);color:var(--bordeaux)}
+  .sty-bordeaux .timbre{background:var(--bordeaux);color:var(--rose)}
+  .recto,.verso{filter:drop-shadow(0 12px 18px rgba(61,10,26,.18))}
+  .carte .timbre{width:100%;display:flex}
+  .carte .titre{font-family:var(--serif);font-style:italic;font-size:1.75rem;line-height:1.1}
+  .ligne-date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%;margin:16px 0 10px}
+  .ligne-date .caps{border-top:1px solid;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 45%,transparent);padding:9px 0;font-size:.62rem;letter-spacing:.2em;white-space:nowrap}
+  .ligne-date b{font-family:var(--serif);font-size:3.1rem;font-weight:500;line-height:1}
+  .heure{margin-bottom:12px}
+  .lieu{font-family:var(--serif);font-size:1.45rem;font-weight:500;line-height:1.2}
+  .adresse{font-size:.86rem;margin-top:6px;opacity:.85}
+  .note{font-family:var(--serif);font-style:italic;margin-top:12px;font-size:1.02rem;opacity:.85}
+  .tapote{margin-top:18px;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;opacity:.6}
+  .actions{display:grid;gap:10px;width:100%;max-width:260px;margin-top:18px}
+  .bouton{display:block;text-decoration:none;padding:12px 16px;border-radius:40px;border:1px solid currentColor;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:inherit;text-align:center}
+  .bouton.plein{background:var(--bordeaux);color:var(--rose);border-color:var(--bordeaux)}
+  .sty-bordeaux .bouton.plein{background:var(--rose);color:var(--bordeaux);border-color:var(--rose)}
+
+  /* Carte de table scellée */
+  .table-carte .timbre{background:var(--bordeaux);color:var(--rose)}
+  .table-carte .cadre{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;gap:10px}
+  .table-carte .sceau{position:relative;left:auto;top:auto;transform:none;margin:10px auto;cursor:pointer}
+  .table-carte.casse .sceau{transform:scale(1.4) rotate(-20deg);opacity:0;height:0;margin:0}
+  .nom-table{font-family:var(--serif);font-style:italic;font-size:2.8rem;line-height:1;color:#fff;opacity:0;max-height:0;transition:opacity 1s .4s}
+  .table-carte.casse .nom-table{opacity:1;max-height:200px}
+
+  .billet{margin-top:26px;background:var(--creme);border-radius:6px;padding:22px 18px;box-shadow:0 10px 24px rgba(61,10,26,.08)}
+  .billet .personnes{font-family:var(--serif);font-size:1.25rem}
+  .billet svg{width:150px;height:150px;margin:14px auto 4px;display:block}
+  .billet svg path{fill:var(--vin)}
+  .galerie{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .galerie img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+  footer{text-align:center;margin-top:50px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--bordeaux-2)}
+  footer .caps{display:block;font-style:normal;margin-top:8px;font-size:.62rem;opacity:.7}
+  .erreur{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--rose);padding:30px;font-family:var(--serif);font-size:1.4rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="scene" role="button" tabindex="0" aria-label="Ouvrir le coffret">
+  <div class="entete">
+    <div class="caps">Une invitation vous attend</div>
+    <div class="it" id="entete-noms"></div>
+  </div>
+  <div class="coffret" id="coffret">
+    <div class="lueur"></div>
+    <div class="couvercle"><div class="face"></div><div class="dessous" id="dessous"></div></div>
+        <div class="caisse"><div class="grave"><small>Pour</small><b id="grave-nom"></b></div></div>
+    <div class="sceau" id="sceau-coffret"></div>
+  </div>
+  <div class="caps indice">Touchez le coffret pour l'ouvrir</div>
+</div>
+
+<main id="contenu" hidden></main>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  const C = window.MARIAGE;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const params = new URLSearchParams(location.search);
+
+  // ----- Lecture de l'invitation (après le # pour rester privée : jamais envoyée au serveur)
+  let inv = null;
+  try { inv = InvitCodec.decode(location.hash.slice(1)); } catch(e) {}
+  if (!inv || !inv.n) {
+    document.body.innerHTML = '<div class="erreur"><div>Cette invitation est introuvable.<br><span class="caps" style="font-size:.7rem">Vérifiez le lien ou scannez à nouveau votre QR code</span></div></div>';
+    return;
+  }
+  const moments = C.moments.filter(m => (inv.e || "").includes(m.code));
+  const monog = `${esc(C.maries.monogramme[0])}<span>&amp;</span>${esc(C.maries.monogramme[1])}`;
+
+  $("#entete-noms").textContent = `${C.maries.elle} & ${C.maries.lui}`;
+  $("#grave-nom").textContent = inv.n;
+  $("#sceau-coffret").innerHTML = monog;
+  if (C.photos[0]) $("#dessous").style.backgroundImage = `url("${C.photos[0]}")`;
+
+  // ----- Ouverture du coffret
+  const scene = $("#scene");
+  let ouvert = false;
+  function ouvrir(){
+    if (ouvert) return; ouvert = true;
+    scene.classList.add("ouvert");
+    const r = $("#coffret").getBoundingClientRect();
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement("i");
+      p.className = "paillette";
+      p.style.left = (r.left + r.width/2) + "px"; p.style.top = (r.top + r.height*0.4) + "px";
+      const a = Math.random()*Math.PI*2, d = 90 + Math.random()*220;
+      p.style.setProperty("--dx", Math.cos(a)*d + "px"); p.style.setProperty("--dy", (Math.sin(a)*d - 80) + "px");
+      p.style.animationDelay = (Math.random()*.4) + "s";
+      document.body.appendChild(p); setTimeout(() => p.remove(), 2400);
+    }
+    setTimeout(() => { $("#contenu").hidden = false; scene.classList.add("parti"); observer(); }, 1500);
+  }
+  scene.addEventListener("click", ouvrir);
+  scene.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") ouvrir(); });
+  if (params.has("ouvert")) { scene.style.display = "none"; ouvert = true; }
+
+  // ----- Outils de dates
+  function dateLongue(m){
+    const d = new Date(m.date + "T12:00:00");
+    return { jour: JOURS[d.getDay()], num: d.getDate(), mois: MOIS[d.getMonth()] + " " + d.getFullYear() };
+  }
+  function heure(h){ return h ? h.replace(":", "h").replace("h00", "h") : ""; }
+  function carteUrl(m){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m.carte || (m.lieu + " " + m.adresse)); }
+  function ics(m){
+    const d = m.date.replace(/-/g, "");
+    let dt;
+    if (m.debut) {
+      const deb = m.debut.replace(":", "") + "00", fin = (m.fin || "").replace(":", "") + "00";
+      dt = `DTSTART;TZID=Africa/Douala:${d}T${deb}\r\n` + (m.fin ? `DTEND;TZID=Africa/Douala:${d}T${fin}\r\n` : "");
+    } else {
+      const lendemain = new Date(m.date + "T12:00:00"); lendemain.setDate(lendemain.getDate()+1);
+      dt = `DTSTART;VALUE=DATE:${d}\r\nDTEND;VALUE=DATE:${lendemain.toISOString().slice(0,10).replace(/-/g,"")}\r\n`;
+    }
+    const txt = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MK&Y//Mariage//FR","BEGIN:VEVENT",
+      `UID:${m.code}-${d}@mky-mariage`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`].join("\r\n") + "\r\n" + dt +
+      [`SUMMARY:${m.nom} · ${C.maries.elle} & ${C.maries.lui}`, `LOCATION:${m.lieu} - ${m.adresse}`, "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], {type:"text/calendar"}));
+    a.download = `${m.court || m.nom}.ics`; a.click();
+  }
+  window.__ics = code => ics(C.moments.find(m => m.code === code));
+
+  // ----- Construction du contenu
+  const premier = moments[0] ? new Date(moments[0].date + "T" + (moments[0].debut || "10:00") + ":00") : null;
+  const nbPers = Number(inv.p) || 1;
+  const photos = C.photos || [];
+
+  const cartes = moments.map(m => {
+    const d = dateLongue(m);
+    return `
+    <article class="carte sty-${esc(m.style)}" data-code="${esc(m.code)}">
+      <div class="tourne">
+        <div class="recto"><div class="timbre"><div class="cadre">
+          <span class="caps">Vous êtes attendu${nbPers > 1 ? "s" : ""}</span>
+          <div class="titre" style="margin-top:12px">${esc(m.nom)}</div>
+          <div class="losange"><i></i></div>
+          <div class="ligne-date"><span class="caps">${d.jour}</span><b>${d.num}</b><span class="caps">${d.mois}</span></div>
+          ${m.debut ? `<div class="caps heure">À partir de ${heure(m.debut)}</div>` : ""}
+          <div class="lieu">${esc(m.lieu)}</div>
+          <div class="adresse">${esc(m.adresse)}</div>
+          ${m.note ? `<div class="note">${esc(m.note)}</div>` : ""}
+          <div class="tapote">Touchez la carte ↻</div>
+        </div></div></div>
+        <div class="verso"><div class="timbre"><div class="cadre">
+          <span class="caps">${esc(m.court || m.nom)}</span>
+          <div class="titre" style="margin:10px 0 4px">Comment venir</div>
+          <div class="losange"><i></i></div>
+          <div class="lieu">${esc(m.lieu)}</div>
+          <div class="adresse">${esc(m.adresse)}</div>
+          <div class="actions">
+            <a class="bouton plein" href="${carteUrl(m)}" target="_blank" rel="noopener">Itinéraire</a>
+            <button class="bouton" onclick="event.stopPropagation();__ics('${esc(m.code)}')">Ajouter à mon agenda</button>
+          </div>
+          <div class="tapote">Touchez pour revenir ↺</div>
+        </div></div></div>
+      </div>
+    </article>`;
+  }).join("");
+
+  const aTable = inv.t && (inv.e || "").includes(C.momentTables);
+  const revele = new Date(C.revelationTable) <= new Date() || params.has("table");
+  const carteTable = aTable ? `
+    <article class="carte table-carte" id="carte-table">
+      <div class="timbre"><div class="cadre" style="width:100%">
+        <span class="caps">Votre place à la soirée</span>
+        <div class="titre it" style="font-size:1.6rem">${revele ? "Le moment est venu" : "Un secret bien gardé"}</div>
+        <div class="sceau" id="sceau-table" role="button" tabindex="0" aria-label="Briser le sceau">${monog}</div>
+        <div class="nom-table">Table ${esc(inv.t)}</div>
+        <div class="note" id="texte-table">${revele ? "Brisez le sceau pour découvrir votre table" : "Ce sceau se brisera le jour de la soirée. Revenez le 24 juillet 2027 pour découvrir votre table."}</div>
+      </div></div>
+    </article>` : "";
+
+  let rsvp = "";
+  if (C.rsvpWhatsapp) {
+    const liste = moments.map(m => "• " + m.nom).join("\n");
+    const oui = `Bonjour ! Ici ${inv.n}. Avec joie, nous confirmons notre présence (${nbPers} personne${nbPers>1?"s":""}) pour :\n${liste}`;
+    const non = `Bonjour, ici ${inv.n}. Malheureusement, nous ne pourrons pas être présents au mariage. Tous nos vœux de bonheur !`;
+    const wa = t => `https://wa.me/${C.rsvpWhatsapp}?text=${encodeURIComponent(t)}`;
+    rsvp = `<section class="section">
+      <span class="caps">Votre réponse</span>
+      <div class="it">Merci de confirmer avant le ${esc(C.rsvpAvant)}</div>
+      <div class="actions" style="margin:18px auto 0">
+        <a class="bouton plein" href="${wa(oui)}" target="_blank" rel="noopener">Je serai présent${nbPers>1?"s":""}</a>
+        <a class="bouton" href="${wa(non)}" target="_blank" rel="noopener">Je ne pourrai pas venir</a>
+      </div></section>`;
+  }
+
+  let qrSvg = "";
+  try { const q = qrcode(0, "M"); q.addData(location.href.split("?")[0]); q.make(); qrSvg = q.createSvgTag({cellSize:4, margin:2, scalable:true}); } catch(e) {}
+
+  $("#contenu").innerHTML = `
+    <header class="hero">
+      ${photos[0] ? `<div class="photo" style="background-image:url('${esc(photos[0])}')"></div>` : `<div class="caps" style="margin-bottom:24px;opacity:.8">Save the date · Juillet 2027</div>`}
+      <h1>${esc(C.maries.elle)}<span class="amp">&amp;</span>${esc(C.maries.lui)}</h1>
+      <div class="pour">ont la joie de vous inviter,<br><b>${esc(inv.n)}</b><br>à partager leur bonheur</div>
+      ${premier ? `<div class="compte" id="compte"><div><b>–</b><span>jours</span></div><div><b>–</b><span>heures</span></div><div><b>–</b><span>minutes</span></div></div>` : ""}
+      <div class="vague"></div>
+    </header>
+
+    <section class="section">
+      <span class="caps">Votre programme</span>
+      <div class="it">${moments.length > 1 ? `${moments.length} moments vous sont réservés` : "Un moment vous est réservé"}</div>
+      <div class="cartes">${cartes}${carteTable}</div>
+    </section>
+
+    ${rsvp}
+
+    <section class="section">
+      <div class="billet">
+        <span class="caps">Votre laissez-passer</span>
+        <div class="personnes" style="margin-top:8px">Invitation valable pour <b>${nbPers}</b> personne${nbPers>1?"s":""}</div>
+        ${qrSvg}
+        <div class="it" style="font-size:.95rem;opacity:.7">À présenter à l'accueil</div>
+      </div>
+      ${photos.length > 1 ? `<div class="galerie">${photos.slice(1).map(p => `<img src="${esc(p)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    </section>
+
+    <footer>Avec tout notre amour,<br>${esc(C.maries.elle)} &amp; ${esc(C.maries.lui)}<span class="caps">Juillet 2027 · Yaoundé</span></footer>`;
+
+  // Retournement des cartes
+  document.querySelectorAll(".carte[data-code]").forEach(c => c.addEventListener("click", e => {
+    if (e.target.closest("a,button")) return;
+    c.classList.toggle("retournee");
+  }));
+  // Sceau de la table
+  const st = $("#sceau-table");
+  if (st) {
+    const casser = () => {
+      if (!revele) { st.animate([{transform:"rotate(0)"},{transform:"rotate(-8deg)"},{transform:"rotate(8deg)"},{transform:"rotate(0)"}], {duration:400}); return; }
+      $("#carte-table").classList.add("casse");
+      $("#texte-table").textContent = "Nous avons hâte de vous y retrouver";
+    };
+    st.addEventListener("click", casser);
+    st.addEventListener("keydown", e => { if (e.key === "Enter") casser(); });
+  }
+  // Compte à rebours
+  if (premier) {
+    const tick = () => {
+      const ms = Math.max(0, premier - new Date());
+      const b = document.querySelectorAll("#compte b");
+      b[0].textContent = Math.floor(ms/864e5); b[1].textContent = Math.floor(ms/36e5)%24; b[2].textContent = Math.floor(ms/6e4)%60;
+    };
+    tick(); setInterval(tick, 30000);
+  }
+  // Apparition des cartes au défilement
+  function observer(){
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vue"); io.unobserve(e.target); } }), {threshold:.15});
+    document.querySelectorAll(".carte").forEach(c => io.observe(c));
+  }
+  if (ouvert) { $("#contenu").hidden = false; observer(); }
+})();
+</script>
+</body>
+</html>
